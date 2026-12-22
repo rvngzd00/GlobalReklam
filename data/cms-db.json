@@ -1,0 +1,786 @@
+{
+  "version": 1,
+  "created_at": "2026-07-14T20:10:42.424Z",
+  "site_settings": [
+    {
+      "key": "hero",
+      "value": {
+        "eyebrow": "GLOBAL REKLAM MMC",
+        "title": "Biznesləri görünən, seçilən və satılan edirik.",
+        "description": "Strategiya, reklam, media, satış kanalları və rəqəmsal infrastruktur — bir komandada, bir sistemdə."
+      }
+    },
+    {
+      "key": "brand",
+      "value": {
+        "contact_email": "info@globalreklam.az",
+        "contact_phone": "+994 50 264 54 00",
+        "logo_url": "/assets/globalreklam.png",
+        "socials": {
+          "instagram": "",
+          "facebook": "",
+          "linkedin": "",
+          "tiktok": "",
+          "x": "",
+          "whatsapp": "",
+          "telegram": "",
+          "pinterest": "",
+          "youtube": ""
+        }
+      }
+    },
+    {
+      "key": "about",
+      "value": {
+        "title": "Reklamdan daha böyük bir sistem.",
+        "body": "Global Reklam MMC reklam, media, rəqəmsal inkişaf və satış ekosistemləri yaradan strateji tərəfdaşdır.",
+        "mission": "Biznesləri daha görünən, ölçülə bilən və satışa hazır sistemlərlə böyütmək.",
+        "vision": "Yerli gücü beynəlxalq düşüncə və texnologiya ilə birləşdirən aparıcı inkişaf ekosistemi olmaq."
+      }
+    },
+    {
+      "key": "trust_stats",
+      "value": {
+        "experience_value": "XX+",
+        "experience_label": "il təcrübə",
+        "projects_value": "XXX+",
+        "projects_label": "layihə",
+        "campaigns_value": "XXX+",
+        "campaigns_label": "reklam kampaniyası",
+        "system_value": "360°",
+        "system_label": "reklam, media, satış və AI sistemi"
+      }
+    },
+    {
+      "key": "seo",
+      "value": {
+        "title": "Global Reklam",
+        "description": "Global Reklam MMC — reklam, media, rəqəmsal inkişaf və satış ekosistemləri yaradan strateji tərəfdaş."
+      }
+    }
+  ],
+  "cms_sections": [
+    {
+      "id": "s1",
+      "title": "Strategiya və Rəqəmsal İnkişaf",
+      "slug": "strategiya",
+      "eyebrow": "01 / STRATEGİYA",
+      "description": "Bizneslərin rəqəmsal transformasiyası, marketinq strategiyası və data əsaslı inkişaf həlləri.",
+      "section_type": "services",
+      "layout": "editorial-grid",
+      "accent": "blue",
+      "sort_order": 10,
+      "is_published": true,
+      "seo_title": "Strategiya və Rəqəmsal İnkişaf | Global Reklam",
+      "seo_description": "Biznes rəqəmsallaşması, marketinq strategiyası, analitika və AI həlləri."
+    },
+    {
+      "id": "s2",
+      "title": "Reklam və Marketinq Həlləri",
+      "slug": "reklam-marketinq",
+      "eyebrow": "02 / GÖRÜNÜRLÜK",
+      "description": "Brendlərin doğru auditoriyaya çatması və satış nəticələrinin gücləndirilməsi.",
+      "section_type": "services",
+      "layout": "editorial-grid",
+      "accent": "orange",
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "s3",
+      "title": "Media və Production",
+      "slug": "media-production",
+      "eyebrow": "03 / İSTEHSAL",
+      "description": "Brendlər üçün yaradıcı məzmun, video istehsalı və media layihələri.",
+      "section_type": "services",
+      "layout": "editorial-grid",
+      "accent": "pink",
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "s4",
+      "title": "Satış Kanalları və Platformalar",
+      "slug": "satis-platformalari",
+      "eyebrow": "04 / SATIŞ",
+      "description": "Yerli və qlobal bazarlara çıxış üçün satış və auditoriya ekosistemləri.",
+      "section_type": "services",
+      "layout": "editorial-grid",
+      "accent": "purple",
+      "sort_order": 40,
+      "is_published": true
+    },
+    {
+      "id": "s5",
+      "title": "Web və E-commerce",
+      "slug": "web-ecommerce",
+      "eyebrow": "05 / İNFRASTRUKTUR",
+      "description": "Bizneslər üçün satış və kommunikasiya məqsədli rəqəmsal platformalar.",
+      "section_type": "services",
+      "layout": "editorial-grid",
+      "accent": "cyan",
+      "sort_order": 50,
+      "is_published": true
+    },
+    {
+      "id": "s6",
+      "title": "Brend və Kreativ Həllər",
+      "slug": "brend-kreativ",
+      "eyebrow": "06 / BREND",
+      "description": "Şirkətlərin vizual kimliyinin və bazardakı mövqeyinin formalaşdırılması.",
+      "section_type": "services",
+      "layout": "editorial-grid",
+      "accent": "pink",
+      "sort_order": 60,
+      "is_published": true
+    },
+    {
+      "id": "sp",
+      "title": "Platformalarımız",
+      "slug": "platformalarimiz",
+      "eyebrow": "GLOBAL REKLAM EKOSİSTEMİ",
+      "description": "Global Reklamın yaratdığı və idarə etdiyi ekosistemlər.",
+      "section_type": "platforms",
+      "layout": "cards",
+      "accent": "purple",
+      "sort_order": 65,
+      "is_published": true
+    },
+    {
+      "id": "pod",
+      "title": "Podcast",
+      "slug": "podcast",
+      "eyebrow": "GLOBAL REKLAM PODCAST",
+      "description": "Səsli müsahibələr, söhbətlər və media materialları.",
+      "section_type": "podcast",
+      "layout": "featured-list",
+      "accent": "purple",
+      "sort_order": 70,
+      "is_published": true
+    },
+    {
+      "id": "prj",
+      "title": "Layihələr",
+      "slug": "layiheler",
+      "eyebrow": "LAYİHƏLƏRİMİZ",
+      "description": "Foto, video, podcast və yaradıcı layihələr.",
+      "section_type": "gallery",
+      "layout": "masonry",
+      "accent": "blue",
+      "sort_order": 80,
+      "is_published": true
+    },
+    {
+      "id": "pkg",
+      "title": "Paketlər",
+      "slug": "paketler",
+      "eyebrow": "BİZNESİNİZ ÜÇÜN HAZIR HƏLLƏR",
+      "description": "SMM, reklam və xidmət paketlərimizi müqayisə edin. Yeni paketlər hazır olduqca admin paneldən əlavə ediləcək.",
+      "section_type": "text",
+      "layout": "cards",
+      "accent": "blue",
+      "sort_order": 85,
+      "is_published": true
+    },
+    {
+      "id": "mag",
+      "title": "Aylıq Jurnal",
+      "slug": "jurnal",
+      "eyebrow": "JURNAL / PDF ARXİVİ",
+      "description": "Global Reklam jurnalının hər ay yayımlanan PDF buraxılışlarını buradan oxuyun və yükləyin.",
+      "section_type": "pdf",
+      "layout": "cards",
+      "accent": "purple",
+      "sort_order": 90,
+      "is_published": true
+    }
+  ],
+  "cms_projects": [
+    {
+      "id": "s1-1",
+      "section_id": "s1",
+      "title": "Biznesin Rəqəmsallaşması",
+      "slug": "biznesin-reqemsallasmasi",
+      "summary": "Biznes proseslərini daha sürətli, ölçülə bilən və idarə olunan sistemə çeviririk.",
+      "content": "Rəqəmsal transformasiya strategiyası • Biznes proseslərinin optimallaşdırılması • CRM sistemləri və avtomatlaşdırma həlləri • Süni intellekt (AI) inteqrasiyası • Rəqəmsal sistemlərin qurulması",
+      "media_type": "text",
+      "metadata": {
+        "number": "01"
+      },
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "s1-2",
+      "section_id": "s1",
+      "title": "Rəqəmsal Marketinq Strategiyası",
+      "slug": "reqemsal-marketinq-strategiyasi",
+      "summary": "Marketinqi bazar, rəqib və auditoriya datası üzərində qururuq.",
+      "content": "Bazar araşdırması • Rəqib analizi • Auditoriya analizi • Marketinq planlaşdırılması • Performans strategiyası",
+      "media_type": "text",
+      "metadata": {
+        "number": "02"
+      },
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "s1-3",
+      "section_id": "s1",
+      "title": "Analitika və Süni İntellekt",
+      "slug": "analitika-ve-suni-intellekt",
+      "summary": "Datanı hesabatdan qərara, qərarı isə nəticəyə çeviririk.",
+      "content": "Google Analytics 4 • Data analitikası • Hesabat sistemləri • AI əsaslı analiz • Biznes qərarlarına dəstək",
+      "media_type": "text",
+      "metadata": {
+        "number": "03"
+      },
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "s2-1",
+      "section_id": "s2",
+      "title": "Rəqəmsal Reklam",
+      "slug": "reqemsal-reklam",
+      "summary": "Doğru auditoriyaya doğru anda çatan performans kampaniyaları.",
+      "content": "Google Ads • Meta reklamları • Facebook reklamları • Instagram reklamları • TikTok reklamları • YouTube reklamları • LinkedIn reklamları • Remarketing kampaniyaları",
+      "media_type": "text",
+      "metadata": {
+        "number": "01"
+      },
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "s2-2",
+      "section_id": "s2",
+      "title": "SEO və Rəqəmsal Mövcudluq",
+      "slug": "seo-ve-reqemsal-movcudluq",
+      "summary": "Axtarış sistemlərində uzunmüddətli və ölçülə bilən görünürlük.",
+      "content": "Texniki SEO • Açar söz strategiyası • Kontent SEO • Lokal SEO • Google Business optimallaşdırılması • Axtarış sistemlərində görünürlüğün artırılması",
+      "media_type": "text",
+      "metadata": {
+        "number": "02"
+      },
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "s2-3",
+      "section_id": "s2",
+      "title": "Sosial Media Marketinqi",
+      "slug": "sosial-media-marketinqi",
+      "summary": "Kontent, səhifə idarəetməsi və auditoriya əlaqəsini vahid sistemdə qururuq.",
+      "content": "Sosial media strategiyası • Kontent planlaşdırılması • Səhifə idarəetməsi • Kreativ dizayn • Video kontent hazırlanması • Influencer əməkdaşlıqları",
+      "media_type": "text",
+      "metadata": {
+        "number": "03"
+      },
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "s2-4",
+      "section_id": "s2",
+      "title": "Direct və Offline Reklam",
+      "slug": "direct-ve-offline-reklam",
+      "summary": "Global Reklamın ənənəvi reklam gücünü hədəfli auditoriya çatdırılması ilə birləşdiririk.",
+      "content": "Direct Mail reklamları • Ünvanlı reklam göndərişləri • Broşür və kataloq yayımı • Çap reklamları • Ərazi üzrə reklam kampaniyaları • Auditoriyaya birbaşa çatdırılma",
+      "media_type": "text",
+      "metadata": {
+        "number": "04"
+      },
+      "sort_order": 40,
+      "is_published": true
+    },
+    {
+      "id": "s3-1",
+      "section_id": "s3",
+      "title": "Video Production",
+      "slug": "video-production",
+      "summary": "İdeyadan final kadra qədər tam video istehsalı.",
+      "content": "Reklam çarxları • Korporativ videolar • Sosial media videoları • Məhsul təqdimat videoları • TV formatları",
+      "media_type": "text",
+      "metadata": {
+        "number": "01"
+      },
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "s3-2",
+      "section_id": "s3",
+      "title": "TV və Media Layihələri",
+      "slug": "tv-ve-media-layiheleri",
+      "summary": "Brendləri media formatlarına və auditoriyaya bağlayan layihələr.",
+      "content": "TVSHOP Tele-Ticarət proqramları • Media layihələri • Veriliş formatları • Sponsorlu layihələr • Brend inteqrasiyası",
+      "media_type": "text",
+      "metadata": {
+        "number": "02"
+      },
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "s3-3",
+      "section_id": "s3",
+      "title": "Kreativ Production",
+      "slug": "kreativ-production",
+      "summary": "Strategiyanı konseptə, ssenariyə və hərəkətə çevirən kreativ istehsal.",
+      "content": "Kreativ konseptlər • Ssenari hazırlanması • Art Direction • Qrafik dizayn • Motion dizayn",
+      "media_type": "text",
+      "metadata": {
+        "number": "03"
+      },
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "s4-1",
+      "section_id": "s4",
+      "title": "Local Satış və Auditoriya Kanalları",
+      "slug": "local-satis-kanallari",
+      "summary": "Yerli bazar və auditoriya üçün satış və kommunikasiya kanalları.",
+      "content": "TVSHOP.AZ • DAILY BAKU MAIL.AZ",
+      "media_type": "text",
+      "metadata": {
+        "number": "01",
+        "group": true
+      },
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "s4-2",
+      "parent_id": "s4-1",
+      "section_id": "s4",
+      "title": "TVSHOP.AZ",
+      "slug": "tvshop-az-xidmet",
+      "summary": "Televiziya və rəqəmsal satış platforması.",
+      "content": "Məhsul təqdimatı • TV reklam formatları • TV + Digital satış modeli • Canlı satış formatları • Məhsulların yerli bazara çıxışı • Auditoriya ilə birbaşa əlaqə",
+      "media_type": "text",
+      "metadata": {
+        "number": "01.1"
+      },
+      "sort_order": 11,
+      "is_published": true
+    },
+    {
+      "id": "s4-3",
+      "parent_id": "s4-1",
+      "section_id": "s4",
+      "title": "DAILY BAKU MAIL.AZ — Gündəlik Bakı Poçtu",
+      "slug": "daily-baku-mail-xidmet",
+      "summary": "Pulsuz yayılan lokal reklam, kupon, PR və istehlakçı əlaqə platforması.",
+      "content": "Reklam və Tanıtım • Endirim və Kupon Sistemi • PR və Təbliğat • QR Kodlu Rəqəmsal Keçid Sistemi • Lokal Auditoriya Marketinqi",
+      "media_type": "text",
+      "metadata": {
+        "number": "01.2"
+      },
+      "sort_order": 12,
+      "is_published": true
+    },
+    {
+      "id": "s4-4",
+      "parent_id": "s4-3",
+      "section_id": "s4",
+      "title": "Reklam və Tanıtım",
+      "slug": "daily-reklam-tanitim",
+      "summary": "Brend və kampaniya görünürlüğü.",
+      "content": "Brend reklamları • Məhsul və xidmət tanıtımı • Kampaniya elanları • Lokal auditoriyaya çatdırılma",
+      "media_type": "text",
+      "metadata": {
+        "number": "01.2.1"
+      },
+      "sort_order": 13,
+      "is_published": true
+    },
+    {
+      "id": "s4-5",
+      "parent_id": "s4-3",
+      "section_id": "s4",
+      "title": "Endirim və Kupon Sistemi",
+      "slug": "daily-endirim-kupon",
+      "summary": "Satışa yönəlmiş kupon, promo və aksiya mexanizmləri.",
+      "content": "Endirim kampaniyaları • Kuponlar • Promo təkliflər • Hədiyyə kampaniyaları • Xüsusi aksiyalar",
+      "media_type": "text",
+      "metadata": {
+        "number": "01.2.2"
+      },
+      "sort_order": 14,
+      "is_published": true
+    },
+    {
+      "id": "s4-6",
+      "parent_id": "s4-3",
+      "section_id": "s4",
+      "title": "PR və Təbliğat",
+      "slug": "daily-pr-tebligat",
+      "summary": "Brend hekayələri və təşviqat materialları.",
+      "content": "Brend hekayələri • Xəbər və təqdimatlar • Sosial layihələr • Təbliğat və təşviqat materialları",
+      "media_type": "text",
+      "metadata": {
+        "number": "01.2.3"
+      },
+      "sort_order": 15,
+      "is_published": true
+    },
+    {
+      "id": "s4-7",
+      "parent_id": "s4-3",
+      "section_id": "s4",
+      "title": "QR Kodlu Rəqəmsal Keçid Sistemi",
+      "slug": "daily-qr-sistemi",
+      "summary": "Çap reklamını ölçülə bilən rəqəmsal təcrübəyə bağlayır.",
+      "content": "Çap reklamından rəqəmsal keçid • Məhsul və xidmət səhifələrinə yönləndirmə • Kampaniya izləmə • Auditoriya davranış analizi",
+      "media_type": "text",
+      "metadata": {
+        "number": "01.2.4"
+      },
+      "sort_order": 16,
+      "is_published": true
+    },
+    {
+      "id": "s4-8",
+      "parent_id": "s4-3",
+      "section_id": "s4",
+      "title": "Lokal Auditoriya Marketinqi",
+      "slug": "daily-lokal-auditoriya",
+      "summary": "Ərazi üzrə yayım və hədəf auditoriyaya birbaşa çatdırılma.",
+      "content": "Ərazi üzrə yayım • Hədəf auditoriyaya çatdırılma • Yerli bizneslərin tanıdılması • Müştəri əlaqəsinin gücləndirilməsi",
+      "media_type": "text",
+      "metadata": {
+        "number": "01.2.5"
+      },
+      "sort_order": 17,
+      "is_published": true
+    },
+    {
+      "id": "s4-9",
+      "section_id": "s4",
+      "title": "Global Satış Kanalları",
+      "slug": "global-satis-kanallari",
+      "summary": "Beynəlxalq bazarlara çıxış üçün e-commerce infrastrukturu.",
+      "content": "SEEMOORG.COM",
+      "media_type": "text",
+      "metadata": {
+        "number": "02",
+        "group": true
+      },
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "s4-10",
+      "parent_id": "s4-9",
+      "section_id": "s4",
+      "title": "SEEMOORG.COM",
+      "slug": "seemoorg-xidmet",
+      "summary": "ABŞ və beynəlxalq bazarlar üçün qlobal satış platforması.",
+      "content": "Beynəlxalq satış platforması • Global e-commerce • ABŞ və beynəlxalq bazarlar • Online satış infrastrukturu • Rəqəmsal satış strategiyası",
+      "media_type": "text",
+      "metadata": {
+        "number": "02.1"
+      },
+      "sort_order": 21,
+      "is_published": true
+    },
+    {
+      "id": "s4-11",
+      "section_id": "s4",
+      "title": "Sosial Satış Kanalları",
+      "slug": "sosial-satis-kanallari",
+      "summary": "Sosial platformaları birbaşa satış kanalına çeviririk.",
+      "content": "Facebook Shop • Instagram Shop • TikTok Shop • Marketplace həlləri",
+      "media_type": "text",
+      "metadata": {
+        "number": "03"
+      },
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "s5-1",
+      "section_id": "s5",
+      "title": "Veb Həllər",
+      "slug": "veb-heller",
+      "summary": "Biznes məqsədinə uyğun sürətli və idarə olunan rəqəmsal platformalar.",
+      "content": "Korporativ saytlar • E-commerce saytları • Landing page • Portal sistemləri",
+      "media_type": "text",
+      "metadata": {
+        "number": "01"
+      },
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "s5-2",
+      "section_id": "s5",
+      "title": "E-commerce Sistemləri",
+      "slug": "ecommerce-sistemleri",
+      "summary": "Məhsul kataloqundan satış optimallaşdırılmasına qədər tam ticarət sistemi.",
+      "content": "Shopify həlləri • WooCommerce • Məhsul kataloqları • Satış optimallaşdırılması",
+      "media_type": "text",
+      "metadata": {
+        "number": "02"
+      },
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "s5-3",
+      "section_id": "s5",
+      "title": "Texniki Xidmətlər",
+      "slug": "texniki-xidmetler",
+      "summary": "Platformanın təhlükəsiz, sürətli və dayanıqlı işləməsi üçün dəstək.",
+      "content": "Hosting • Təhlükəsizlik • Sürət optimallaşdırılması • Texniki dəstək",
+      "media_type": "text",
+      "metadata": {
+        "number": "03"
+      },
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "s6-1",
+      "section_id": "s6",
+      "title": "Brend Strategiyası",
+      "slug": "brend-strategiyasi",
+      "summary": "Brendin bazardakı mövqeyini və kommunikasiya sistemini qururuq.",
+      "content": "Brend strategiyası • Mövqeləndirmə • Kommunikasiya platforması",
+      "media_type": "text",
+      "metadata": {
+        "number": "01"
+      },
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "s6-2",
+      "section_id": "s6",
+      "title": "Vizual Kimlik",
+      "slug": "vizual-kimlik",
+      "summary": "Vahid, yadda qalan və miqyaslana bilən vizual dil.",
+      "content": "Loqo dizaynı • Korporativ kimlik • Qablaşdırma dizaynı",
+      "media_type": "text",
+      "metadata": {
+        "number": "02"
+      },
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "s6-3",
+      "section_id": "s6",
+      "title": "Reklam və Təqdimat Materialları",
+      "slug": "reklam-teqdimat-materiallari",
+      "summary": "Kampaniya, satış və təqdimat üçün yaradıcı materiallar.",
+      "content": "Reklam materialları • Təqdimat dizaynları",
+      "media_type": "text",
+      "metadata": {
+        "number": "03"
+      },
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "p-1",
+      "section_id": "sp",
+      "title": "Global Reklam Studiyaları",
+      "slug": "globalreklam-studiyalari",
+      "summary": "TV, veriliş və kontent istehsalı üçün Global Reklam media ekosistemi.",
+      "content": "TV layihələri • Verilişlər • Kontent platformaları • Media layihələri",
+      "media_type": "text",
+      "metadata": {
+        "label": "MEDIA ECOSYSTEM"
+      },
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "p-2",
+      "section_id": "sp",
+      "title": "TVSHOP",
+      "slug": "tvshop-platforma",
+      "summary": "TVSHOP proqramı və TVSHOP.AZ satış platforması.",
+      "content": "TVSHOP proqramı • TVSHOP.AZ satış platforması • TV + Digital satış modeli",
+      "media_type": "text",
+      "metadata": {
+        "label": "LOCAL COMMERCE"
+      },
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "p-3",
+      "section_id": "sp",
+      "title": "DAILY BAKU MAIL.AZ",
+      "slug": "daily-baku-mail-platforma",
+      "summary": "Gündəlik Bakı Poçtu — endirim, kupon, promo, PR və QR kodlu reklam sistemi.",
+      "content": "Pulsuz yayılan reklam jurnalı • Endirim və kupon platforması • Promo kampaniyalar • QR kodlu reklam sistemi • PR və auditoriya əlaqəsi",
+      "media_type": "text",
+      "metadata": {
+        "label": "LOCAL AUDIENCE"
+      },
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "p-4",
+      "section_id": "sp",
+      "title": "SEEMOORG.COM",
+      "slug": "seemoorg-platforma",
+      "summary": "Beynəlxalq e-commerce və qlobal satış platforması.",
+      "content": "Global satış platforması • Beynəlxalq e-commerce • ABŞ və qlobal bazar fəaliyyəti",
+      "media_type": "text",
+      "metadata": {
+        "label": "GLOBAL COMMERCE"
+      },
+      "sort_order": 40,
+      "is_published": true
+    },
+    {
+      "id": "p-5",
+      "section_id": "sp",
+      "title": "WOODOO.AZ",
+      "slug": "woodoo-platforma",
+      "summary": "Yaxında — gənclər, sosial iştirak və icma quruculuğu platforması.",
+      "content": "Sosial icma platforması • Gənclər ekosistemi • Sosial iştirak platforması • Auditoriya və icma quruculuğu",
+      "media_type": "text",
+      "metadata": {
+        "label": "COMING SOON"
+      },
+      "sort_order": 50,
+      "is_published": true
+    },
+    {
+      "id": "pkg-1",
+      "section_id": "pkg",
+      "title": "SMM Paketləri",
+      "slug": "smm-paketleri",
+      "summary": "Sosial media idarəetməsi, kontent planı, dizayn və video həlləri.",
+      "content": "Paket detalları və qiymətlər hazır olduqda admin paneldən əlavə ediləcək.",
+      "media_type": "text",
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "pkg-2",
+      "section_id": "pkg",
+      "title": "Reklam Paketləri",
+      "slug": "reklam-paketleri",
+      "summary": "Meta, Google, TikTok və digər reklam kanalları üçün paketlər.",
+      "content": "Paket detalları və qiymətlər hazır olduqda admin paneldən əlavə ediləcək.",
+      "media_type": "text",
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "pkg-3",
+      "section_id": "pkg",
+      "title": "Xidmət Paketləri",
+      "slug": "xidmet-paketleri",
+      "summary": "Biznesinizə uyğun birləşdirilmiş marketinq və rəqəmsal xidmətlər.",
+      "content": "Paket detalları və qiymətlər hazır olduqda admin paneldən əlavə ediləcək.",
+      "media_type": "text",
+      "sort_order": 30,
+      "is_published": true
+    }
+  ],
+  "cms_products": [
+    {
+      "id": "prod1",
+      "name": "TVSHOP.AZ",
+      "slug": "tvshop-az",
+      "description": "İzlə, seç, al — TV və rəqəmsal satış platforması.",
+      "logo_key": "tvshop",
+      "accent": "orange",
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "prod2",
+      "name": "DAİLYBAKUMAİL.AZ",
+      "slug": "dailybakumail-az",
+      "description": "Lokal reklam, kupon, PR və auditoriya platforması.",
+      "logo_key": "dailybaku",
+      "accent": "blue",
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "prod3",
+      "name": "GÜNDƏLİK BAKI POÇTU",
+      "slug": "gundelik-baki-poctu",
+      "description": "Bakı üzrə gündəlik reklam və tanıtım kanalı.",
+      "logo_key": "dailybaku",
+      "accent": "cyan",
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "prod4",
+      "name": "DAİLYAZERBAİJAN.AZ",
+      "slug": "dailyazerbaijan-az",
+      "description": "Azərbaycan haqqında gündəlik media platforması.",
+      "logo_key": "wordmark",
+      "accent": "pink",
+      "sort_order": 40,
+      "is_published": true
+    },
+    {
+      "id": "prod5",
+      "name": "DİSCOVERYAZERBAİJAN.AZ",
+      "slug": "discoveryazerbaijan-az",
+      "description": "Azərbaycanı dünyaya təqdim edən kəşf platforması.",
+      "logo_key": "wordmark",
+      "accent": "purple",
+      "sort_order": 50,
+      "is_published": true
+    }
+  ],
+  "cms_partners": [
+    {
+      "id": "partner-tvshop",
+      "name": "TVSHOP.AZ",
+      "slug": "tvshop-az",
+      "description": "Global Reklam satış və tele-ticarət platforması.",
+      "logo_url": "/assets/tvshop.webp",
+      "link_url": "https://tvshop.az",
+      "sort_order": 10,
+      "is_published": true
+    },
+    {
+      "id": "partner-dailybaku",
+      "name": "Daily Baku Mail",
+      "slug": "daily-baku-mail",
+      "description": "Lokal media və auditoriya platforması.",
+      "logo_url": "/assets/dailybaku.webp",
+      "link_url": "",
+      "sort_order": 20,
+      "is_published": true
+    },
+    {
+      "id": "partner-dailyazerbaijan",
+      "name": "Daily Azerbaijan",
+      "slug": "daily-azerbaijan",
+      "description": "Azərbaycan xəbərləri və media platforması.",
+      "logo_url": "/assets/dailyazerbaijan.jpg",
+      "link_url": "",
+      "sort_order": 30,
+      "is_published": true
+    },
+    {
+      "id": "partner-discoveryazerbaijan",
+      "name": "Discovery Azerbaijan",
+      "slug": "discovery-azerbaijan",
+      "description": "Azərbaycanı dünyaya təqdim edən kəşf və media platforması.",
+      "logo_url": "/assets/discoveryazerbaijan.jpg",
+      "link_url": "",
+      "sort_order": 40,
+      "is_published": true
+    }
+  ],
+  "contact_submissions": []
+}
