@@ -404,7 +404,7 @@ function serve(req, res, url) {
       true,
     );
   }
-  const { data } = getPublic();
+  const { data, body: snapshot, etag } = getPublic();
   if (p === '/robots.txt') {
     res.writeHead(200, securityHeaders({ 'Content-Type': 'text/plain; charset=utf-8' }));
     return res.end('User-agent: *\nAllow: /\nSitemap: ' + site + '/sitemap.xml\n');
@@ -480,6 +480,13 @@ function serve(req, res, url) {
       /(<meta name="tracking:([\w-]+)" content=")[^"]*/g,
       (_, tag, key) => tag + escape(process.env[key.toUpperCase().replaceAll('-', '_')] || ''),
     );
+  if (!admin) {
+    // Keep CMS text (including closing script tags) inside the JSON data block.
+    const initialData = snapshot.replaceAll('<', '\\u003c');
+    body = body.replace('</body>', () =>
+      `<script type="application/json" id="publicSnapshot" data-etag="${escape(etag)}">${initialData}</script></body>`,
+    );
+  }
   if (admin || missing) body = body.replace('index,follow,max-image-preview:large', 'noindex,nofollow');
   res.writeHead(
     missing ? 404 : 200,

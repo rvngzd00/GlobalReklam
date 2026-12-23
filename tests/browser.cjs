@@ -14,6 +14,8 @@ async function run(engine) {
     password = randomUUID();
   const seed = JSON.parse(fs.readFileSync(path.join(root, 'data/cms-db.json')));
   seed.contact_submissions = [];
+  const heroText = 'Yeni CMS mətni </script> & test';
+  seed.site_settings.find((row) => row.key === 'hero').value.description = heroText;
   fs.writeFileSync(path.join(dir, 'seed.json'), JSON.stringify(seed));
   const server = spawn(process.execPath, ['backend.js'], {
     cwd: root,
@@ -85,6 +87,25 @@ async function run(engine) {
       );
       await p.waitForSelector('body:not(.admin-data-loading)');
     };
+    // Hold the renderer back to check what a slow first paint can expose.
+    let resume;
+    const pending = new Promise((resolve) => { resume = resolve; });
+    await p.route('**/main.js*', async (route) => {
+      await pending;
+      await route.continue();
+    }, { times: 1 });
+    await p.route('**/api/public/snapshot', (route) => route.abort());
+    await p.goto('/', { waitUntil: 'commit' });
+    await p.waitForSelector('#publicSnapshot', { state: 'attached' });
+    await p.waitForFunction(() => [...document.styleSheets].some((s) => s.href?.includes('/site.css')));
+    assert.equal(await p.isVisible('#heroDescription'), false);
+    resume();
+    await p.waitForSelector('body.ready');
+    assert.equal(await p.innerText('#heroDescription'), heroText);
+    await p.reload();
+    await p.waitForSelector('body.ready');
+    assert.equal(await p.innerText('#heroDescription'), heroText);
+    await p.unroute('**/api/public/snapshot');
     await open('/?utm_source=sample&utm_campaign=summer');
     await p.setViewportSize({ width: 1920, height: 1080 });
     const explore = await p.locator('.explore-link').boundingBox();

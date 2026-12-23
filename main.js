@@ -356,24 +356,33 @@
     if (state.publicLoading) return;
     state.publicLoading = true;
     try {
-      const response = await fetch('/api/public/snapshot', {
-        headers: etag ? { 'If-None-Match': etag } : {},
-        cache: 'no-store',
-      });
-      if (response.status === 304) return;
-      if (!response.ok) throw Error('Məlumat alınmadı.');
-      const data = await response.json();
+      const initial = $('#publicSnapshot');
+      let data, nextEtag;
+      if (initial) {
+        initial.remove();
+        data = JSON.parse(initial.textContent);
+        nextEtag = initial.dataset.etag;
+      } else {
+        const response = await fetch('/api/public/snapshot', {
+          headers: etag ? { 'If-None-Match': etag } : {},
+          cache: 'no-store',
+        });
+        if (response.status === 304) return;
+        if (!response.ok) throw Error('Məlumat alınmadı.');
+        data = await response.json();
+        nextEtag = response.headers.get('etag');
+      }
       if (!Array.isArray(data.sections)) throw Error('Məlumat yanlışdır.');
       sourceData = data;
       const y = window.scrollY;
       applyPublicData(data);
       renderPublic();
       $('#loadError')?.remove();
-      etag = response.headers.get('etag');
+      etag = nextEtag;
       if (silent) scrollTo({ top: y, behavior: 'instant' });
     } catch (e) {
       console.warn(e);
-      if (!sourceData && !$('#loadError')) {
+      if (!document.body.classList.contains('ready') && !$('#loadError')) {
         $('#publicApp').insertAdjacentHTML(
           'afterbegin',
           '<div id="loadError" role="alert">Məlumat yüklənmədi. <button>Yenidən yoxla</button></div>',
