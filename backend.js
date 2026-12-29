@@ -6,11 +6,13 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const ROOT = __dirname;
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const ASSET_DIR = path.join(PUBLIC_DIR, 'assets');
 process.umask(0o077);
 
 const { openStore, fail, checkEmail, checkPhone, checkText } = require('./server/store');
-const { resolve, sectionPath } = require('./routes');
-const i18n = require('./i18n');
+const { resolve, sectionPath } = require('./public/routes');
+const i18n = require('./public/i18n');
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(ROOT, 'uploads');
 const secure = process.env.NODE_ENV === 'production';
@@ -335,7 +337,7 @@ async function handleApi(req, res, url) {
     kind === 'contact_submissions' ? store.inbox(id, method) : store.edit(kind, id, method, body);
   return json(res, 200, result);
 }
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf8');
 const publicHtml = html
   .replace(/<link[^>]+href="\/admin\.css[^>]*>/, '')
   .replace(/<script src="\/admin\.js[^<]+<\/script>/, '')
@@ -349,7 +351,7 @@ const escape = (value) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
-const jsFiles = new Set([
+const staticFiles = new Set([
   '/admin.js',
   '/main.js',
   '/i18n.js',
@@ -361,7 +363,7 @@ const jsFiles = new Set([
 ]);
 function sendFile(req, res, file, asset) {
   const stat = fs.statSync(file, { throwIfNoEntry: false });
-  const base = file.startsWith(UPLOAD_DIR + path.sep) ? UPLOAD_DIR : asset ? path.join(ROOT, 'assets') : ROOT;
+  const base = file.startsWith(UPLOAD_DIR + path.sep) ? UPLOAD_DIR : asset ? ASSET_DIR : PUBLIC_DIR;
   if (
     !stat?.isFile() ||
     fs.realpathSync(file) !== path.join(fs.realpathSync(base), path.relative(base, file))
@@ -392,7 +394,7 @@ function sendFile(req, res, file, asset) {
 function serve(req, res, url) {
   if (!['GET', 'HEAD'].includes(req.method)) fail('Metod dəstəklənmir.', 405);
   const p = url.pathname;
-  if (jsFiles.has(p)) return sendFile(req, res, path.join(ROOT, p), false);
+  if (staticFiles.has(p)) return sendFile(req, res, path.join(PUBLIC_DIR, p), false);
   if (
     /^\/(assets|uploads)\/(?:[\w-]+\/)*[\w.-]+\.(?:png|webp|jpe?g|gif|webm|mp4|mp3|wav|ogg|pdf)$/i.test(p)
   ) {
@@ -400,7 +402,7 @@ function serve(req, res, url) {
     return sendFile(
       req,
       res,
-      path.join(p.startsWith('/uploads/') ? UPLOAD_DIR : path.join(ROOT, 'assets'), ...parts),
+      path.join(p.startsWith('/uploads/') ? UPLOAD_DIR : ASSET_DIR, ...parts),
       true,
     );
   }

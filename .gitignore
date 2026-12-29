@@ -1,9 +1,11 @@
 .DS_Store
 .env
+.env.*
+!.env.example
+*.log
 node_modules/
 data/*.sqlite*
 data/backups/
-uploads/*
-!uploads/.gitkeep
+uploads/
 .netlify/
 .netlify-public/

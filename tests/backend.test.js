@@ -89,6 +89,9 @@ test('SQLite, public pages, CMS and contact lifecycle', async (t) => {
     live = () => api('public/snapshot');
   for (const url of ['/missing-page/', '/data/cms-db.json', '/backend.js', '/assets/missing.webp'])
     assert.equal((await fetch(origin + url)).status, 404);
+  for (const url of ['/main.js', '/site.css', '/icons.svg', '/assets/globalreklam.png'])
+    assert.equal((await fetch(origin + url)).status, 200, url);
+  assert.match(await (await fetch(origin + '/robots.txt')).text(), /Sitemap: .*\/sitemap\.xml/);
   assert.equal((await fetch(origin + '/admin')).headers.get('x-robots-tag'), 'noindex');
   const etag = (await fetch(origin + '/api/public/snapshot')).headers.get('etag');
   assert.equal(
@@ -152,7 +155,7 @@ test('SQLite, public pages, CMS and contact lifecycle', async (t) => {
   const upload = new FormData();
   upload.set(
     'file',
-    new Blob([fs.readFileSync(path.join(root, 'assets/globalreklam.png'))], { type: 'image/png' }),
+    new Blob([fs.readFileSync(path.join(root, 'public/assets/globalreklam.png'))], { type: 'image/png' }),
     'logo.png',
   );
   upload.set('kind', 'image');

@@ -1,4 +1,4 @@
 # Optional Netlify reverse proxy. The Node origin owns all routes and headers.
 [build]
-  command = "node server/netlify.js"
+  command = "node netlify/build.js"
   publish = ".netlify-public"

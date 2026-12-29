@@ -12,6 +12,6 @@ if (
 }
 const out = path.join(__dirname, '..', '.netlify-public');
 fs.mkdirSync(out, { recursive: true });
-const redirects = fs.readFileSync(path.join(__dirname, '..', '_redirects'), 'utf8');
+const redirects = fs.readFileSync(path.join(__dirname, '_redirects'), 'utf8');
 fs.writeFileSync(path.join(out, '_redirects'), redirects.replace('__NODE_ORIGIN__', origin));
-fs.copyFileSync(path.join(__dirname, '..', '_headers'), path.join(out, '_headers'));
+fs.copyFileSync(path.join(__dirname, '_headers'), path.join(out, '_headers'));

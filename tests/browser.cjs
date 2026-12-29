@@ -206,7 +206,7 @@ async function run(engine) {
     const networks = ['instagram','facebook','linkedin','tiktok','x','whatsapp','telegram','pinterest','youtube'];
     for (const network of networks)
       await p.fill('[name=social_' + network + ']', 'https://example.test/' + network);
-    await p.setInputFiles('[name=brand_logo_file]', path.join(root, 'assets/tvshop.webp'));
+    await p.setInputFiles('[name=brand_logo_file]', path.join(root, 'public/assets/tvshop.webp'));
     await p.click('#settingsForm [type=submit]');
     await p.waitForSelector('#settingsStatus.success');
     assert.equal((await snap()).settings.find((s) => s.key === 'hero').value.title, 'Test title');
@@ -251,7 +251,7 @@ async function run(engine) {
     await p.fill('#projectForm [name=title]', 'Example Article');
     await p.fill('#projectForm [name=content]', 'Full text');
     await p.selectOption('#projectForm [name=media_type]', 'image');
-    await p.setInputFiles('#projectForm [name=media_file]', path.join(root, 'assets/tvshop.webp'));
+    await p.setInputFiles('#projectForm [name=media_file]', path.join(root, 'public/assets/tvshop.webp'));
     await save();
     const article = (await snap()).projects.find((x) => x.slug === 'example-article');
     assert.match(article.media_url, /^\/uploads/);

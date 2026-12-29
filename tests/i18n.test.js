@@ -17,7 +17,7 @@ const sandbox={
 };
 sandbox.window=sandbox;
 vm.createContext(sandbox);
-vm.runInContext(fs.readFileSync(path.join(root,'i18n.js'),'utf8'),sandbox,{filename:'i18n.js'});
+vm.runInContext(fs.readFileSync(path.join(root,'public/i18n.js'),'utf8'),sandbox,{filename:'i18n.js'});
 
 const i18n=sandbox.GLOBAL_REKLAM_I18N;
 assert.equal(i18n.getLanguage(),'az');
@@ -64,7 +64,7 @@ for(const collection of ['cms_sections','cms_projects','cms_products']){
 }
 assert.deepEqual([...new Set(untranslated)],[],`Untranslated CMS homepage copy:\n${[...new Set(untranslated)].join('\n')}`);
 
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=fs.readFileSync(path.join(root,'public/index.html'),'utf8');
 assert.match(html,/rel="icon" type="image\/png" href="\/assets\/favicon\.png/);
 assert.match(html,/rel="apple-touch-icon" href="\/assets\/apple-touch-icon\.png/);
 assert.doesNotMatch(html,/\+994 50 264 5400/);
@@ -74,7 +74,7 @@ assert.ok(headerActions.indexOf('id="languageSelect"')>headerActions.indexOf('id
 assert.match(headerActions,/<\/div>\s*<label class="language-picker"/,'Language selector must be a standalone direct header control');
 assert.doesNotMatch(headerActions,/language-picker-label|>Dil</,'Language control label must not be visible');
 assert.match(headerActions,/id="languagePickerValue"[^>]*>AZ/,'Language control must show the selected language outside the native select');
-const css=fs.readFileSync(path.join(root,'site.css'),'utf8');
+const css=fs.readFileSync(path.join(root,'public/site.css'),'utf8');
 assert.match(css,/\.site-header>\.language-picker\{position:absolute;top:50%;right:max\(18px/,'Language selector must be pinned to the viewport edge');
 assert.match(css,/\.language-picker select\{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer\}/,'The full language control must open the native selector');
 assert.match(css,/@media\(max-width:420px\)\{[\s\S]*?padding-right:92px!important[\s\S]*?right:max\(8px/,'Mobile header must reserve space for the pinned language selector');
