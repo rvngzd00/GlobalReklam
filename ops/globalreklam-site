@@ -20,12 +20,24 @@ panorama() {
     [[ $(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "https://panoramadv.az$uri") == 200 ]] || return 1
   done
 }
-dns() {
-  local records
-  records=$(dig +time=4 +tries=2 +noall +comments +answer globalreklam.az AAAA) || return 1
-  grep -q 'status: NOERROR' <<<"$records" && ! grep -qw AAAA <<<"$records" &&
-    [[ $(dig +time=4 +tries=2 +short globalreklam.az A | sort -u) == 13.51.248.217 ]]
-}
+# With a proxied DNS record the public IP belongs to Cloudflare. Require
+# a fresh challenge from this vhost's root-owned webroot on every switch.
+origin_reachable() (
+  local dir=/var/www/globalreklam/acme/.well-known/acme-challenge file value reply
+  install -d -m 755 "$dir" || return 1
+  file=$(mktemp "$dir/check-XXXXXXXXXXXXXXXX") || return 1
+  trap 'unlink "$file"' EXIT
+  value=$(openssl rand -hex 32) || return 1
+  printf '%s' "$value" >"$file" || return 1
+  chmod 644 "$file" || return 1
+  # A successful reload can return before the new workers accept requests.
+  local url="http://globalreklam.az/.well-known/acme-challenge/${file##*/}"
+  reply=$(curl -q -fsS --max-time 3 --max-filesize 128 --retry 5 --retry-delay 1 \
+    --retry-all-errors --resolve globalreklam.az:80:127.0.0.1 "$url") || return 1
+  [[ $reply == "$value" ]] || return 1
+  reply=$(curl -q -fsS --max-time 10 --max-filesize 128 --retry 2 --retry-all-errors "$url") || return 1
+  [[ $reply == "$value" ]]
+)
 tls() {
   [[ -s $cert/privkey.pem ]] &&
     openssl x509 -in "$cert/fullchain.pem" -noout -checkend 3600 -checkhost globalreklam.az >/dev/null &&
@@ -105,19 +117,21 @@ case "$1" in
     if [[ $old == disabled ]]; then echo stage
     elif [[ $old == acme ]] && ! tls; then echo stage
     else
-      if ! dns || ! tls; then echo "DNS or certificate invalid" >&2; exit 1; fi
+      if ! origin_reachable || ! tls; then echo "Origin or certificate invalid" >&2; exit 1; fi
       if [[ $old == acme ]]; then echo first; else echo "$old"; fi
     fi ;;
   prepare-tls)
-    dns || { echo "DNS must point exclusively to this VPS" >&2; exit 1; }
     [[ $old == disabled || $old == acme ]]
     if [[ $old == disabled ]]; then
       save
       trap recover_change EXIT
       set_link "$acme"
       after
+      origin_reachable || { echo "Public origin verification failed" >&2; exit 1; }
       unlink "$pending"
       trap - EXIT
+    else
+      origin_reachable || { echo "Public origin verification failed" >&2; exit 1; }
     fi
     certbot certonly --non-interactive --webroot -w /var/www/globalreklam/acme \
       --cert-name globalreklam.az -d globalreklam.az --keep-until-expiring \
@@ -128,7 +142,7 @@ case "$1" in
     port=${1#switch-}
     [[ $old == acme || $old == 301[01] ]]
     [[ $port != "$old" ]]
-    dns && tls || exit 1
+    origin_reachable && tls || exit 1
     curl -fsS --max-time 5 "http://127.0.0.1:$port/api/health" -o /dev/null
     save
     trap recover_change EXIT
