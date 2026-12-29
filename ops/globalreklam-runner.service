@@ -8,7 +8,7 @@ User=globalreklam-runner
 Group=globalreklam-runner
 WorkingDirectory=/opt/actions-runner/globalreklam
 ExecStart=/opt/actions-runner/globalreklam/runsvc.sh
-Environment=ACTIONS_RUNNER_HOOK_JOB_STARTED=/opt/globalreklam/runner-guard
+Environment=ACTIONS_RUNNER_HOOK_JOB_STARTED=/opt/globalreklam/runner-guard.sh
 KillSignal=SIGTERM
 TimeoutStopSec=5min
 Restart=always

@@ -34,7 +34,7 @@ jobs:
           bash -n ops/deploy-globalreklam
           bash -n ops/rollback-globalreklam
           bash -n ops/globalreklam-site
-          bash -n ops/runner-guard
+          bash -n ops/runner-guard.sh
           node --test tests/*.test.js
       - name: Package exact Git objects for the Node server
         if: github.event_name == 'push'

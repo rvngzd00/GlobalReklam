@@ -1,5 +1,7 @@
 # Global Reklam deployment
 
+For the provisioned VPS, use the [blue-green operations guide](BLUE_GREEN.md). The single-process example below covers local development and standalone migrations.
+
 Run `backend.js` on a persistent host with Node.js 22.23.2 or a compatible newer Node release supporting `node:sqlite` and `backup`. Node 22.23.2 reports an experimental SQLite API warning. The server requires no npm runtime dependencies.
 
 ## Local development

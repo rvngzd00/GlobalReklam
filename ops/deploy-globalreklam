@@ -6,7 +6,11 @@ export GIT_TERMINAL_PROMPT=0
 umask 077
 [[ $(id -un) == globalreklam && $# == 1 ]] || exit 2
 sha=$1
-[[ $sha == --rollback || $sha =~ ^[0-9a-f]{40}$ ]] || exit 2
+if [[ $sha == --rollback ]]; then
+  [[ ${BASH_SOURCE[1]:-} == /usr/local/sbin/rollback-globalreklam ]] || exit 2
+else
+  [[ $sha =~ ^[0-9a-f]{40}$ ]] || exit 2
+fi
 base=$HOME
 root=/var/www/globalreklam
 repo=https://github.com/rvngzd00/GlobalReklam.git
@@ -150,9 +154,11 @@ else
   git -C "$work/repo" archive "$sha" backend.js public server data/cms-db.json tests |
     tar -xf - --no-same-owner -C "$work/source"
   [[ -z $(find "$work/source" -type l -print -quit) ]]
-  chmod -R a-w "$work/source"
   if [[ -d $release ]]; then diff -qr "$release" "$work/source"
-  else mv -T "$work/source" "$release"; fi
+  else
+    mv -T "$work/source" "$release"
+    chmod -R a-w "$release"
+  fi
   (cd "$release" && timeout 90 node --test tests/*.test.js)
   printf "module.exports = require('/opt/globalreklam/ecosystem.cjs')('%s','%s');\n" "$port" "$sha" >"$work/config.cjs"
   node "$work/config.cjs"
