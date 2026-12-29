@@ -37,6 +37,7 @@ test('SQLite, public pages, CMS and contact lifecycle', async (t) => {
         PORT: '0',
         HOST: '127.0.0.1',
         NODE_ENV: 'test',
+        RELEASE_SHA: 'a'.repeat(40),
         ADMIN_EMAIL: email,
         ADMIN_PASSWORD: password,
         ADMIN_PASSWORD_HASH: '',
@@ -83,6 +84,7 @@ test('SQLite, public pages, CMS and contact lifecycle', async (t) => {
     }
     return data;
   }
+  assert.deepEqual(await api('health'), { ok: true, release: 'a'.repeat(40) });
   await api('admin/snapshot', 'GET', undefined, 401);
   await api('auth/login', 'POST', { email, password });
   const snapshot = () => api('admin/snapshot'),

@@ -1,0 +1,25 @@
+[Unit]
+Description=Global Reklam PM2
+After=network.target
+
+[Service]
+Type=forking
+User=globalreklam
+Group=globalreklam
+Environment=PATH=/opt/globalreklam/bin:/usr/bin:/bin
+Environment=PM2_HOME=/var/lib/globalreklam/.pm2
+PIDFile=/var/lib/globalreklam/.pm2/pm2.pid
+ExecStart=/bin/bash -c 'if test -s "$PM2_HOME/dump.pm2"; then exec pm2 resurrect; else exec pm2 ping; fi'
+ExecStop=/opt/globalreklam/bin/pm2 kill
+Restart=on-failure
+MemoryHigh=200M
+MemoryMax=270M
+CPUQuota=80%
+UMask=0077
+PrivateTmp=true
+ProtectHome=true
+NoNewPrivileges=true
+IPAddressDeny=169.254.169.254/32 fd00:ec2::254/128
+
+[Install]
+WantedBy=multi-user.target

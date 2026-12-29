@@ -1,0 +1,4 @@
+Defaults:globalreklam-runner env_reset, !setenv
+# Ubuntu sudo.ws supports argument globs. Repeat the one-character class for the full commit ID.
+globalreklam-runner ALL=(globalreklam) NOPASSWD: /usr/local/sbin/deploy-globalreklam [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f], /usr/local/sbin/rollback-globalreklam ""
+globalreklam ALL=(root) NOPASSWD: /usr/local/sbin/globalreklam-site check, /usr/local/sbin/globalreklam-site switch-3010, /usr/local/sbin/globalreklam-site switch-3011, /usr/local/sbin/globalreklam-site restore, /usr/local/sbin/globalreklam-site confirm

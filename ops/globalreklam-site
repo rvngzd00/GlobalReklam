@@ -1,0 +1,142 @@
+#!/bin/bash
+# Root-owned. Never read shell code or Nginx directives from a release.
+set -Eeuo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 077
+cd /
+[[ $EUID == 0 && $# == 1 ]] || exit 2
+site=/etc/nginx/sites-available/globalreklam
+link=/etc/nginx/sites-enabled/globalreklam
+acme=/etc/globalreklam/acme.conf
+cert=/etc/letsencrypt/live/globalreklam.az
+history=/var/backups/globalreklam
+pending=$history/pending
+exec 8>"$history/nginx.lock"
+flock -w 10 8
+
+panorama() {
+  local uri
+  for uri in / /api/public/snapshot; do
+    [[ $(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "https://panoramadv.az$uri") == 200 ]] || return 1
+  done
+}
+dns() {
+  local records
+  records=$(dig +time=4 +tries=2 +noall +comments +answer globalreklam.az AAAA) || return 1
+  grep -q 'status: NOERROR' <<<"$records" && ! grep -qw AAAA <<<"$records" &&
+    [[ $(dig +time=4 +tries=2 +short globalreklam.az A | sort -u) == 13.51.248.217 ]]
+}
+tls() {
+  [[ -s $cert/privkey.pem ]] &&
+    openssl x509 -in "$cert/fullchain.pem" -noout -checkend 3600 -checkhost globalreklam.az >/dev/null &&
+    openssl verify -verify_hostname globalreklam.az -untrusted "$cert/chain.pem" "$cert/cert.pem" >/dev/null
+}
+state() {
+  if [[ ! -e $link && ! -L $link ]]; then echo disabled
+  elif [[ $(readlink "$link") == "$acme" ]]; then echo acme
+  elif [[ $(readlink "$link") == "$site" ]]; then
+    local port
+    port=$(sed -nE 's|^ +proxy_pass http://127\.0\.0\.1:(301[01]);$|\1|p' "$site")
+    [[ $port == 3010 || $port == 3011 ]] || return 1
+    echo "$port"
+  else return 1
+  fi
+}
+set_link() {
+  local target=$1
+  if [[ $target == disabled ]]; then
+    if [[ -L $link ]]; then unlink "$link"; fi
+  else
+    ln -s "$target" "/etc/nginx/.globalreklam-link-$$"
+    mv -Tf "/etc/nginx/.globalreklam-link-$$" "$link"
+  fi
+}
+replace() {
+  local tmp
+  tmp=$(mktemp /etc/nginx/sites-available/.globalreklam-XXXXXXXX)
+  install -m 644 "$1" "$tmp"
+  mv -Tf "$tmp" "$site"
+}
+before() { nginx -t >&2 && panorama; }
+after() {
+  nginx -t >&2 && systemctl reload nginx && nginx -t >&2 && panorama
+}
+restore() {
+  local backup
+  [[ -L $pending ]] || return 0
+  backup=$(readlink -e "$pending")
+  # Even a failed validation of the candidate must not block recovery.
+  before || echo "Pre-restore checks failed, recovering previous config" >&2
+  replace "$backup/site"
+  case $(cat "$backup/state") in
+    disabled) set_link disabled ;;
+    acme) set_link "$acme" ;;
+    3010|3011) set_link "$site" ;;
+    *) exit 1 ;;
+  esac
+  after
+  unlink "$pending"
+}
+save() {
+  local snapshot
+  snapshot=$(mktemp -d "$history/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXXXX")
+  cp "$site" "$snapshot/site"
+  echo "$old" >"$snapshot/state"
+  ln -s "$snapshot" "$pending"
+}
+recover_change() {
+  local rc=$?
+  trap - EXIT
+  if (( rc != 0 )); then restore; fi
+  exit "$rc"
+}
+[[ -f $site && ! -L $site ]]
+if [[ $1 == restore ]]; then restore; exit 0; fi
+old=$(state)
+if [[ $1 == confirm ]]; then
+  [[ -L $pending && $old == 301[01] ]]
+  unlink "$pending"
+  exit 0
+fi
+[[ ! -L $pending ]] || { echo "Pending switch requires recovery" >&2; exit 1; }
+before
+case "$1" in
+  check)
+    if [[ $old == disabled ]]; then echo stage
+    elif [[ $old == acme ]] && ! tls; then echo stage
+    else
+      if ! dns || ! tls; then echo "DNS or certificate invalid" >&2; exit 1; fi
+      if [[ $old == acme ]]; then echo first; else echo "$old"; fi
+    fi ;;
+  prepare-tls)
+    dns || { echo "DNS must point exclusively to this VPS" >&2; exit 1; }
+    [[ $old == disabled || $old == acme ]]
+    if [[ $old == disabled ]]; then
+      save
+      trap recover_change EXIT
+      set_link "$acme"
+      after
+      unlink "$pending"
+      trap - EXIT
+    fi
+    certbot certonly --non-interactive --webroot -w /var/www/globalreklam/acme \
+      --cert-name globalreklam.az -d globalreklam.az --keep-until-expiring \
+      --deploy-hook /opt/globalreklam/renew-globalreklam
+    tls
+    panorama ;;
+  switch-3010|switch-3011)
+    port=${1#switch-}
+    [[ $old == acme || $old == 301[01] ]]
+    [[ $port != "$old" ]]
+    dns && tls || exit 1
+    curl -fsS --max-time 5 "http://127.0.0.1:$port/api/health" -o /dev/null
+    save
+    trap recover_change EXIT
+    sed -E "s|proxy_pass http://127\\.0\\.0\\.1:301[01];|proxy_pass http://127.0.0.1:$port;|" "$site" >"$pending/new"
+    replace "$pending/new"
+    if [[ $old == acme ]]; then set_link "$site"; fi
+    [[ $(state) == "$port" ]]
+    after
+    trap - EXIT ;;
+  *) exit 2 ;;
+esac

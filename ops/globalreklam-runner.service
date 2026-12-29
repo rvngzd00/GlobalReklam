@@ -1,0 +1,25 @@
+[Unit]
+Description=Global Reklam GitHub Actions runner
+After=network-online.target pm2-globalreklam.service
+Wants=network-online.target
+
+[Service]
+User=globalreklam-runner
+Group=globalreklam-runner
+WorkingDirectory=/opt/actions-runner/globalreklam
+ExecStart=/opt/actions-runner/globalreklam/runsvc.sh
+Environment=ACTIONS_RUNNER_HOOK_JOB_STARTED=/opt/globalreklam/runner-guard
+KillSignal=SIGTERM
+TimeoutStopSec=5min
+Restart=always
+RestartSec=10
+MemoryHigh=250M
+MemoryMax=350M
+CPUQuota=60%
+Nice=10
+PrivateTmp=true
+ProtectHome=true
+IPAddressDeny=169.254.169.254/32 fd00:ec2::254/128
+
+[Install]
+WantedBy=multi-user.target

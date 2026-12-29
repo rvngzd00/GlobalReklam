@@ -1,0 +1,188 @@
+#!/bin/bash
+set -Eeuo pipefail
+export PATH=/opt/globalreklam/bin:/usr/sbin:/usr/bin:/bin
+export HOME=/var/lib/globalreklam PM2_HOME=/var/lib/globalreklam/.pm2
+export GIT_TERMINAL_PROMPT=0
+umask 077
+[[ $(id -un) == globalreklam && $# == 1 ]] || exit 2
+sha=$1
+[[ $sha == --rollback || $sha =~ ^[0-9a-f]{40}$ ]] || exit 2
+base=$HOME
+root=/var/www/globalreklam
+repo=https://github.com/rvngzd00/GlobalReklam.git
+site=https://globalreklam.az
+cd "$base"
+exec 9>"$base/deploy.lock"
+flock -n 9 || { echo "Deployment lock busy" >&2; exit 1; }
+control() { sudo -n /usr/local/sbin/globalreklam-site "$1"; }
+manager() { timeout 35 pm2 "$@" 9>&-; }
+release_for() {
+  manager jlist | node -e '
+    const list=JSON.parse(require("fs").readFileSync(0,"utf8"));
+    const rows=list.filter(p=>p.name==="globalreklam-"+process.argv[1]);
+    if(!rows.length) process.exit(0);
+    const e=rows[0].pm2_env;
+    const match=e.pm_exec_path.match(/^\/var\/www\/globalreklam\/releases\/([a-f0-9]{40})\/backend\.js$/);
+    if(rows.length!==1 || !match || e.PORT!==process.argv[1] || e.RELEASE_SHA!==match[1]) process.exit(1);
+    console.log(match[1]);' "$1"
+}
+ready() {
+  local url=$1 expected=$2
+  for _ in {1..20}; do
+    if curl -fsS --max-time 4 "$url/api/health" 2>/dev/null |
+        grep -Fx "{\"ok\":true,\"release\":\"$expected\"}" >/dev/null; then
+      timeout 80 node /opt/globalreklam/verify.cjs "$url" "$expected"
+      return
+    fi
+    sleep 1
+  done
+  echo "Readiness failed at $url" >&2
+  return 1
+}
+main_is_current() {
+  local head
+  head=$(timeout 30 git ls-remote --exit-code "$repo" refs/heads/main)
+  [[ ${head%%$'\t'*} == "$sha" ]] || { echo "Release is not the current main commit" >&2; exit 1; }
+}
+link_release() {
+  ln -s "$root/releases/$1" "$work/current"
+  mv -Tf "$work/current" "$root/current"
+}
+[[ $(stat -c '%U:%a' runtime-secrets.json) == globalreklam:600 ]]
+[[ -d uploads && -d data && -d backups && -w $root/releases && -S $PM2_HOME/rpc.sock ]]
+systemctl is-active --quiet pm2-globalreklam
+node -e 'if(!require("node:sqlite").backup) process.exit(1)'
+active=$(control check)
+case "$active" in
+  3010) port=3011 ;;
+  3011|stage|first) port=3010 ;;
+  *) exit 1 ;;
+esac
+old=''
+if [[ $active == 301[01] ]]; then
+  old=$(release_for "$active")
+  [[ -n $old && $(readlink "$root/current") == "$root/releases/$old" ]]
+  ready "http://127.0.0.1:$active" "$old"
+else
+  [[ ! -L $root/current ]]
+fi
+app=globalreklam-$port
+url=http://127.0.0.1:$port
+config=$base/ecosystem-$port.config.cjs
+prior=$(release_for "$port")
+work=$(mktemp -d "$root/releases/.deploy-XXXXXXXX")
+changed=0 switched=0 linked=0 success=0
+cleanup() {
+  local rc=$?
+  trap - EXIT INT TERM HUP
+  set +e
+  if (( !success )); then
+    if (( switched )); then
+      if ! control restore; then
+        echo 'Recovery incomplete. Preserving both slots for operator inspection.' >&2
+        exit 1
+      fi
+    fi
+    if (( linked )); then
+      if [[ -n $old ]]; then link_release "$old"; else unlink "$root/current"; fi
+    fi
+    if (( changed )); then
+      manager delete "$app" >/dev/null 2>&1
+      if [[ -n $prior && -s $work/previous ]]; then
+        cp "$work/previous" "$config"
+        manager start "$config" --only "$app" >/dev/null
+      fi
+    fi
+    if (( switched )); then manager save --force >/dev/null; fi
+    echo "Operation failed. Previous traffic retained." >&2
+  fi
+  if [[ $work == "$root/releases"/.deploy-???????? ]]; then
+    find "$work" -depth -type d -exec chmod u+w {} +
+    find "$work" -depth -delete
+  fi
+  exit "$rc"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM HUP
+
+backup() {
+  local snapshot
+  snapshot=$work/snapshot
+  mkdir "$snapshot"
+  if [[ -f data/globalreklam.sqlite ]]; then
+    DATA_DIR=$base/data BACKUP_DIR=$snapshot node "$release/server/backup.js"
+  elif [[ -n $old ]]; then
+    echo 'Production database missing' >&2
+    exit 1
+  fi
+  tar -czf "$snapshot/uploads.tar.gz" uploads
+  gzip -t "$snapshot/uploads.tar.gz"
+  mv -T "$snapshot" "$base/backups/$(date -u +%Y%m%dT%H%M%S%N)"
+  python3 - <<'PY'
+from pathlib import Path
+import re, shutil
+dirs = sorted(p for p in Path("backups").iterdir()
+              if re.fullmatch(r"[0-9]{8}T[0-9]{15}", p.name) and not p.is_symlink() and p.is_dir())
+for expired in dirs[:-7]:
+    shutil.rmtree(expired)
+PY
+}
+if [[ $sha == --rollback ]]; then
+  [[ -n $old && -n $prior && $prior != "$old" ]] || { echo 'No previous live slot'; exit 1; }
+  sha=$prior
+  echo "Rollback target $sha on port $port"
+else
+  # Read the bundle on stdin, never a path controlled by the runner.
+  timeout 60 head -c 67108865 >"$work/release.bundle"
+  [[ $(stat -c %s "$work/release.bundle") -le 67108864 ]]
+  main_is_current
+  git init -q --bare "$work/repo"
+  git -C "$work/repo" -c fetch.fsckObjects=true fetch -q "$work/release.bundle" HEAD
+  [[ $(git -C "$work/repo" rev-parse 'FETCH_HEAD^{commit}') == "$sha" ]]
+  if [[ $sha == "$old" ]]; then
+    ready "$site" "$sha"
+    success=1
+    echo "Already active $sha on $active"
+    exit 0
+  fi
+  release=$root/releases/$sha
+  mkdir "$work/source"
+  git -C "$work/repo" archive "$sha" backend.js public server data/cms-db.json tests |
+    tar -xf - --no-same-owner -C "$work/source"
+  [[ -z $(find "$work/source" -type l -print -quit) ]]
+  chmod -R a-w "$work/source"
+  if [[ -d $release ]]; then diff -qr "$release" "$work/source"
+  else mv -T "$work/source" "$release"; fi
+  (cd "$release" && timeout 90 node --test tests/*.test.js)
+  printf "module.exports = require('/opt/globalreklam/ecosystem.cjs')('%s','%s');\n" "$port" "$sha" >"$work/config.cjs"
+  node "$work/config.cjs"
+  backup
+  if [[ -n $prior ]]; then
+    cp "$config" "$work/previous"
+    changed=1
+    manager delete "$app" >/dev/null
+  fi
+  [[ -z $(ss -H -ltn "sport = :$port") ]]
+  mv -Tf "$work/config.cjs" "$config"
+  changed=1
+  manager start "$config" --only "$app" >/dev/null
+fi
+ready "$url" "$sha"
+[[ $(release_for "$port") == "$sha" ]]
+[[ $(ss -H -ltn "sport = :$port" | awk '{print $4}') == "127.0.0.1:$port" ]]
+if [[ $active == stage ]]; then
+  success=1
+  echo "STAGED ONLY: $sha on $port. No public traffic. Prepare DNS and TLS first."
+  exit 0
+fi
+if (( changed )); then main_is_current; fi
+[[ $(control check) == "$active" ]]
+switched=1
+control "switch-$port"
+ready "$site" "$sha"
+linked=1
+link_release "$sha"
+manager save >/dev/null
+control confirm
+success=1
+echo "ACTIVE: $sha on $port. Previous slot: $active."

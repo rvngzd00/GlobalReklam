@@ -278,6 +278,12 @@ async function handleApi(req, res, url) {
     method = req.method;
   const db = store.db;
   const user = { id: 'admin', email: ADMIN_EMAIL };
+  if (method === 'GET' && pathname === '/api/health') {
+    // A real read also checks that the SQLite schema has been initialized.
+    store.version();
+    const sha = process.env.RELEASE_SHA;
+    return json(res, 200, { ok: true, release: /^[0-9a-f]{40}$/.test(sha) ? sha : null });
+  }
   if (method === 'GET' && pathname === '/api/public/snapshot') {
     const { etag, body } = getPublic();
     const headers = securityHeaders({

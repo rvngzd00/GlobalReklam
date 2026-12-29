@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+[[ ${RENEWED_LINEAGE:-} == /etc/letsencrypt/live/globalreklam.az ]] || exit 0
+check() {
+  local uri
+  for uri in / /api/public/snapshot; do
+    [[ $(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "https://panoramadv.az$uri") == 200 ]]
+  done
+}
+nginx -t
+check
+systemctl reload nginx
+nginx -t
+check

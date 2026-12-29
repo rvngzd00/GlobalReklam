@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd /var/lib/globalreklam
+[[ $(id -un) == globalreklam ]]
+exec 9>deploy.lock
+flock -n 9
+read -rp 'Admin email: ' email
+read -rsp 'New admin password (16+ characters): ' pass
+echo
+[[ ${#pass} -ge 16 ]]
+printf '%s\n%s\n' "$email" "$pass" | /opt/globalreklam/bin/node /opt/globalreklam/admin.cjs

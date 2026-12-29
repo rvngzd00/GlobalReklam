@@ -1,0 +1,4 @@
+#!/bin/bash
+set -Eeuo pipefail
+[[ $# == 0 ]] || exit 2
+exec /usr/local/sbin/deploy-globalreklam --rollback

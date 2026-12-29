@@ -1,0 +1,80 @@
+name: Global Reklam
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Production operation
+        required: true
+        options: [rollback]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Validate scripts and run application tests
+        run: |
+          bash -n ops/deploy-globalreklam
+          bash -n ops/rollback-globalreklam
+          bash -n ops/globalreklam-site
+          bash -n ops/runner-guard
+          node --test tests/*.test.js
+      - name: Package exact Git objects for the Node server
+        if: github.event_name == 'push'
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git bundle create release.bundle HEAD
+          git bundle verify release.bundle
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push'
+        with:
+          name: release-${{ github.sha }}
+          path: release.bundle
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'rvngzd00/GlobalReklam'
+    runs-on: [self-hosted, Linux, X64, globalreklam-prod]
+    timeout-minutes: 15
+    concurrency:
+      group: globalreklam-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ github.sha }}
+          path: ${{ runner.temp }}/release
+      - name: Deploy verified main revision
+        run: |
+          # The runner opens its artifact before dropping access to its directory.
+          exec 3< "$RUNNER_TEMP/release/release.bundle"
+          sudo.ws -n -u globalreklam /usr/local/sbin/deploy-globalreklam "$GITHUB_SHA" <&3
+
+  rollback:
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'rollback' && github.ref == 'refs/heads/main' && github.repository == 'rvngzd00/GlobalReklam'
+    runs-on: [self-hosted, Linux, X64, globalreklam-prod]
+    timeout-minutes: 10
+    concurrency:
+      group: globalreklam-production
+      cancel-in-progress: false
+    steps:
+      - run: sudo.ws -n -u globalreklam /usr/local/sbin/rollback-globalreklam
